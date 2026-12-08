@@ -21,7 +21,13 @@ checksum() {
     name="CodexBarCLI-$tag-macos-$arch.tar.gz"
     gh release download "$tag" --repo "$UPSTREAM" --pattern "$name" --dir "$TMP_DIR" >&2 \
         || die "release $tag has no asset $name"
-    tar -tzf "$TMP_DIR/$name" | grep -qx 'CodexBarCLI' \
+    # Write the member list to a file. Piping `tar -t` into `grep -q` makes
+    # GNU tar exit with "stdout: write error" under `pipefail` as soon as grep
+    # finds the member and closes the pipe. CodexBar 0.85 lists CodexBarCLI
+    # first and then a large bundle, so ubuntu-latest fails that check every time.
+    tar -tzf "$TMP_DIR/$name" > "$TMP_DIR/$name.members" \
+        || die "could not list $name"
+    grep -qx 'CodexBarCLI' "$TMP_DIR/$name.members" \
         || die "$name has no CodexBarCLI executable"
     actual="$(shasum -a 256 "$TMP_DIR/$name" | awk '{print $1}')"
     published="$(gh api "repos/$UPSTREAM/releases/tags/$tag" \
