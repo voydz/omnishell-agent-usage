@@ -1,3 +1,4 @@
+# OmniWM 0.8 reads this file. OmniWM 0.9 reads settings.luau instead; keep the two in step.
 capabilities = { network = ["127.0.0.1"], purpose = "Reads AI usage from a local CodexBar server." }
 
 [options.providers]

@@ -170,7 +170,8 @@ shellcheck install.sh scripts/*.sh
 - `widget/agent-usage/model.luau` turns a CodexBar payload into what the widget draws. It has no
   OmniShell dependencies, which is why it can be tested with the plain
   [Luau](https://luau.org) CLI.
-- `widget/agent-usage/settings.toml` declares the options and the network permission.
+- `widget/agent-usage/settings.luau` declares the options and the hosts the widget may
+  contact. OmniWM 0.9 ignores `settings.toml`; that file remains for OmniWM 0.8.
 
 ### Bumping CodexBar
 
