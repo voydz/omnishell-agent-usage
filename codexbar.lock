@@ -1,6 +1,6 @@
 # Pinned CodexBar CLI release, read by install.sh and bumped by
 # .github/workflows/bump-codexbar.yml. Checksums are of the release tarballs
 # at https://github.com/steipete/CodexBar/releases.
-version=0.85.0
-sha256_macos_arm64=741c2d6f18c895b1c2ccf79893f287deac1d62ececb31f5a338473eb1e69f308
-sha256_macos_x86_64=d97ab99c5195d963a3385e3ca8c6e3f3bba846bf4b80fa70dd67f58bc9fc6abe
+version=0.88.3
+sha256_macos_arm64=ef59216ac0d80fe80bc740e5dcd77941000395349cf2f737c02575c9d2349897
+sha256_macos_x86_64=dccfa06bde5e2ce19e11687e754bf9d04bf0d8c624fa55d14a54cebf165836ce
